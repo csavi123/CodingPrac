@@ -1,0 +1,18 @@
+class Solution:
+    def findMin(self, nums: list[int]) -> int:
+        l,r = 0, len(nums)-1
+        mid =  (l+r)//2
+        while (l<r):
+            if nums[mid]>nums[r]:
+                l=mid+1
+                mid=(l+r)//2
+            else:
+                r=mid
+                mid=(l+r)//2
+        return nums[mid]
+if __name__ == "__main__":
+    s = Solution()
+    print(s.findMin([4,5,6,1,2,3]))  # True
+    print(s.findMin([4,5,6,7]))  # True
+
+#Time complexity: O(logn) and Space complexity is O(1)
